@@ -10,9 +10,11 @@ web:*.{html,css,js}*
 --hidden
 
 # Using glob patterns to include/exclude files or folders
---glob=!.git/*
---glob=!node_modules/*
 --glob=!.DS_Store
+--glob=!.angular/*
+--glob=!.git/*
+--glob=!dist/*
+--glob=!node_modules/*
 --glob=!package-lock.json
 
 # Set the colors.
