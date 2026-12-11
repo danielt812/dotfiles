@@ -1,8 +1,0 @@
-enabled_backends = ["arch", "flatpak"]
-
-[arch]
-package_manager = "paru"
-
-[hostname_groups]
-beelink-ser7 = ["common", "beelink"]
-framework-13pro = ["common", "framework"]
