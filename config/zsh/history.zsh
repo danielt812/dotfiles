@@ -1,6 +1,11 @@
 # man zshoptions /History
 
-export HISTFILE=$HOME/.zsh_history # History Location
+# One history file per machine, in a folder Syncthing shares between machines
+# (via the NAS). Each machine only writes its own file, so they never conflict;
+# new shells also load the other machines' files (see the end of this file).
+ZSH_HISTDIR=$HOME/.local/share/zsh-history
+[[ -d $ZSH_HISTDIR ]] || mkdir -p -m 700 $ZSH_HISTDIR
+export HISTFILE=$ZSH_HISTDIR/$HOST.zsh_history # History Location
 export HISTSIZE=10000              # How many commands zsh will load to memory.
 export SAVEHIST=10000              # How many commands history will save on file.
 setopt HIST_EXPIRE_DUPS_FIRST      # Ensure that duplicate entries are expired first when writing history
@@ -38,3 +43,11 @@ zshaddhistory() {
   done
   return 1
 }
+
+# Load the other machines' history first; zsh reads this machine's $HISTFILE
+# after .zshrc, so local commands stay the most recent. HIST_IGNORE_ALL_DUPS
+# merges duplicates, and the precmd `fc -W` above folds them into this file.
+for _hf in $ZSH_HISTDIR/*.zsh_history(N); do
+  [[ $_hf == $HISTFILE ]] || fc -R $_hf
+done
+unset _hf
