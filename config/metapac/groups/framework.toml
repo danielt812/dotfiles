@@ -1,0 +1,3 @@
+# Framework only: add laptop-specific packages here (e.g. fprintd)
+arch = { packages = [
+]}
