@@ -1,11 +1,11 @@
 # Force Bar Cursor Before Each Prompt (Ghostty + Nvim Cursor-Shape Fix) --------
-_restore_bar_cursor() { printf '\e[6 q' }
+_restore_bar_cursor() { printf '\e[6 q'; }
 precmd_functions+=(_restore_bar_cursor)
 
 # open (macOS-style) -----------------------------------------------------------
 if [[ "$OSTYPE" == linux* ]] && command -v xdg-open >/dev/null 2>&1; then
   unalias open 2>/dev/null
-  open() { (xdg-open "$@" &>/dev/null &) }
+  open() { (xdg-open "$@" &>/dev/null &); }
 fi
 
 # Copy stdin to clipboard ------------------------------------------------------
@@ -29,66 +29,68 @@ md() {
   flag=${2-}
 
   case "$arg" in
-    help|-h|--help|"")
-      echo "Usage:"
-      echo "  md tmux [flag]        View tmux plugin readmes / config"
-      echo
-      echo "Flags:"
-      echo "  -p   pain_control.tmux"
-      echo "  -s   sensible.tmux"
-      echo "  -r   resurrect.tmux"
-      echo "  -m   continuum.tmux"
-      echo "  -y   yank.tmux"
-      echo "  -c   copycat.tmux"
-      echo "  -g   tmux.conf"
-      return 0
-      ;;
-    tmux)
-      if [ -z "$flag" ]; then
-        echo "Use a flag option. Try: md tmux -g"
-        return 1
-      fi
-
-      # require XDG_CONFIG_HOME
-      if [ -z "${XDG_CONFIG_HOME-}" ]; then
-        echo "XDG_CONFIG_HOME is not set (expected something like \$HOME/.config)."
-        return 1
-      fi
-
-      case "$flag" in
-        -p) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-pain-control/README.md" ;;
-        -s) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-sensible/README.md" ;;
-        -r) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-resurrect/README.md" ;;
-        -m) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-continuum/README.md" ;;
-        -y) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-yank/README.md" ;;
-        -c) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-copycat/README.md" ;;
-        -g) file="$XDG_CONFIG_HOME/tmux/tmux.conf" ;;
-        *)  echo "Unknown flag: $flag"; return 1 ;;
-      esac
-
-      if [ ! -e "$file" ]; then
-        echo "Not found: $file"
-        return 1
-      fi
-
-      if [ "$flag" = "-g" ]; then
-        if command -v bat >/dev/null 2>&1; then
-          bat --style=plain -- "$file"
-        else
-          cat -- "$file"
-        fi
-      else
-        if command -v glow >/dev/null 2>&1; then
-          glow -p -- "$file"
-        else
-          cat -- "$file"
-        fi
-      fi
-      ;;
-    *)
-      echo "Command not found. Try: md help"
+  help | -h | --help | "")
+    echo "Usage:"
+    echo "  md tmux [flag]        View tmux plugin readmes / config"
+    echo
+    echo "Flags:"
+    echo "  -p   pain_control.tmux"
+    echo "  -s   sensible.tmux"
+    echo "  -r   resurrect.tmux"
+    echo "  -m   continuum.tmux"
+    echo "  -y   yank.tmux"
+    echo "  -c   copycat.tmux"
+    echo "  -g   tmux.conf"
+    return 0
+    ;;
+  tmux)
+    if [ -z "$flag" ]; then
+      echo "Use a flag option. Try: md tmux -g"
       return 1
+    fi
+
+    # require XDG_CONFIG_HOME
+    if [ -z "${XDG_CONFIG_HOME-}" ]; then
+      echo "XDG_CONFIG_HOME is not set (expected something like \$HOME/.config)."
+      return 1
+    fi
+
+    case "$flag" in
+    -p) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-pain-control/README.md" ;;
+    -s) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-sensible/README.md" ;;
+    -r) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-resurrect/README.md" ;;
+    -m) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-continuum/README.md" ;;
+    -y) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-yank/README.md" ;;
+    -c) file="$XDG_CONFIG_HOME/tmux/plugins/tmux-copycat/README.md" ;;
+    -g) file="$XDG_CONFIG_HOME/tmux/tmux.conf" ;;
+    *)
+      echo "Unknown flag: $flag"; return 1
       ;;
+    esac
+
+    if [ ! -e "$file" ]; then
+      echo "Not found: $file"
+      return 1
+    fi
+
+    if [ "$flag" = "-g" ]; then
+      if command -v bat >/dev/null 2>&1; then
+        bat --style=plain -- "$file"
+      else
+        cat -- "$file"
+      fi
+    else
+      if command -v glow >/dev/null 2>&1; then
+        glow -p -- "$file"
+      else
+        cat -- "$file"
+      fi
+    fi
+    ;;
+  *)
+    echo "Command not found. Try: md help"
+    return 1
+    ;;
   esac
 }
 
@@ -166,7 +168,7 @@ ltime() {
 
   # epoch milliseconds → seconds
   if printf "%s" "$ts" | grep -qE '^[0-9]{13}$'; then
-    ts=$(( ts / 1000 ))
+    ts=$((ts / 1000))
   fi
 
   # epoch seconds
